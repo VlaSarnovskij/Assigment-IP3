@@ -1,0 +1,32 @@
+CC = g++
+OBJECTS = SmartHouse.o EnergyStrategy.o Light.o Thermoregulator.o RobotVacuum.o
+
+all : test.exe demo.exe
+
+test.exe : test.cpp $(OBJECTS)
+	${CC} -DRUN_MAIN test.cpp $(OBJECTS) -o test.exe
+
+demo.exe : demo.cpp $(OBJECTS)
+	${CC} -DRUN_MAIN demo.cpp $(OBJECTS) -o demo.exe
+
+
+Light.o : Light.cpp SmartDevice.h
+	${CC} -c Light.cpp -o Light.o
+
+Thermoregulator.o : Thermoregulator.cpp SmartDevice.h
+	${CC} -c Thermoregulator.cpp -o Thermoregulator.o
+
+RobotVacuum.o : RobotVacuum.cpp SmartDevice.h
+	${CC} -c RobotVacuum.cpp -o RobotVacuum.o
+
+
+SmartHouse.o : SmartHouse.cpp SmartHouse.h SmartDevice.h
+	${CC} -c SmartHouse.cpp -o SmartHouse.o
+
+EnergyStrategy.o : EnergyStrategy.cpp EnergyStrategy.h SmartDevice.h
+	${CC} -c EnergyStrategy.cpp -o EnergyStrategy.o
+
+clean : 
+	del /f *.o *.exe
+
+rebuild : clean all
