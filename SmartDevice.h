@@ -6,14 +6,18 @@
 
 class SmartDevice {
 public:
-    virtual ~SmartDevice() = default; // '= default' ~ '= { }' (but better)
-    
-    // for deep copying
+    SmartDevice() = default;
+
+    SmartDevice& operator=(const SmartDevice&) = delete;
+
+protected:
+    SmartDevice(const SmartDevice&) = default; 
+
+public:
+    virtual ~SmartDevice();
+
     virtual SmartDevice* clone() const = 0;
-    
-    // polymorphic action
     virtual void executeAction() = 0;
-    
     virtual std::string getName() const = 0;
     virtual double getPowerConsumption() const = 0;
 };

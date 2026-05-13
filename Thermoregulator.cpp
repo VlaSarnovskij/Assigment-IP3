@@ -11,7 +11,7 @@ public:
 
 Thermoregulator::Thermoregulator() : requiredTemp(20.0), powerConsumption(150.0) {}
 
-Thermoregulator::~Thermoregulator() = default;
+Thermoregulator::~Thermoregulator() { };
 
 SmartDevice* Thermoregulator::clone() const {
     return new Thermoregulator(*this);

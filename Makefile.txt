@@ -1,5 +1,5 @@
 CC = g++
-OBJECTS = SmartHouse.o EnergyStrategy.o Light.o Thermoregulator.o RobotVacuum.o
+OBJECTS = SmartHouse.o EnergyStrategy.o Light.o Thermoregulator.o RobotVacuum.o SmartDevice.o
 
 all : test.exe demo.exe
 

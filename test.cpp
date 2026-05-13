@@ -1,4 +1,5 @@
 #include "SmartDevice.h"
+
 #include "SmartHouse.h"
 #include "EnergyStrategy.h"
 #include <iostream>

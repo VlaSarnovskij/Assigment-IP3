@@ -5,7 +5,7 @@
 
 Light::Light() = default;
 
-Light::~Light() = default;
+Light::~Light() { };
 
 // Prototype
 SmartDevice* Light::clone() const {

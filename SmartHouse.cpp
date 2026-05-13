@@ -107,18 +107,10 @@ void SmartHouse::performForFiltered(std::function<bool(SmartDevice*)> filter) {
     }
 }
 
-// begin() first element adress
 SmartHouse::Iterator SmartHouse::begin() {
-    if (pImpl->devices.empty()) {
-        return Iterator(nullptr);
-    }
-    return Iterator(&pImpl->devices[0]);
+    return pImpl->devices.data(); 
 }
 
-// end() last element adress + 1 (nullptr)
 SmartHouse::Iterator SmartHouse::end() {
-    if (pImpl->devices.empty()) {
-        return Iterator(nullptr);
-    }
-    return Iterator(&pImpl->devices[0] + pImpl->devices.size());
+    return pImpl->devices.data() + pImpl->devices.size();
 }
